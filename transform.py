@@ -1,14 +1,9 @@
+#Builds fct_possession_losses (one row per lost ball, with led_to_attack and led_to_shot) and agg_half_summary (one row per match half). The shot-chain stops at set-pieces.
+
 import duckdb
 
 con = duckdb.connect("soccer.duckdb")
 
-#Creating or replacing a table called fct_possession_losses
-#has columns event_id, match_id, half, and zone as is
-#has column loss_type which gives each kept row a label based on its event_type
-#have columns third and side to section the losses on portions of the field
-#att_left would be third: att, side: left
-#takes data from stg_events
-#keeps only our events that count as possession loss
 con.execute("""
     CREATE OR REPLACE TABLE fct_possession_losses AS
     WITH RECURSIVE chain AS (

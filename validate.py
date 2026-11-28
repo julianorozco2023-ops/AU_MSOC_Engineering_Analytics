@@ -1,7 +1,12 @@
+#Checks that each column and that related columns agree with each other
+#Checks if every match that is tagged is in matches.csv
+#Checks if the data tagged is correlated properly with the actual final score
+
 import duckdb
 import glob
 
 con = duckdb.connect("soccer.duckdb")
+#Puts any failed validation in a list if needed
 failures = []
 
 def check(name, bad_rows):
@@ -37,7 +42,6 @@ PASS_OUTCOMES = "('completed', 'incomplete', 'out_of_play', 'offside')"
 WON_LOST = "('won', 'lost')"
 FOUL_OUTCOMES = "('no_card', 'yellow', 'red')"
 
-#Column value validation
 check("zone is valid", f"zone IS NULL OR zone NOT IN {ZONES}")
 check("to_zone is valid", f"to_zone IS NOT NULL AND to_zone NOT IN {ZONES}")
 check("team is valid", f"team IS NULL OR team NOT IN {TEAMS}")
@@ -71,6 +75,7 @@ check("only bad_pass turnovers have a to_zone","event_type = 'turnover' AND subt
 check("caused_by points to a real event","caused_by_event_id IS NOT NULL AND caused_by_event_id NOT IN (SELECT event_id FROM stg_events)")
 check("event_id is unique", "event_id IN (SELECT event_id FROM stg_events GROUP BY event_id HAVING COUNT(*) > 1)")
 check("event_id starts with its own match_id", "event_id NOT LIKE match_id || '-%'")
+#Filter NULLs in NOT IN subqueries, because one NULL makes every row pass
 check("key_pass has a shot pointing to it", "subtype = 'key_pass' AND event_id NOT IN (SELECT caused_by_event_id FROM stg_events WHERE event_type = 'shot' AND caused_by_event_id IS NOT NULL)")
 check("event does not link to itself", "caused_by_event_id = event_id")
 

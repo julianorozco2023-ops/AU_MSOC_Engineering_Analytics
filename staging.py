@@ -1,9 +1,9 @@
+#Cleans raw values: trims spaces, lowercases text, fixes known typos, turns blanks into NULL, and casts types
+
 import duckdb
 
 con = duckdb.connect("soccer.duckdb")
 
-
-#Staging, fix any messed up values in the csv
 con.execute("""
     CREATE OR REPLACE TABLE stg_events AS
     SELECT
@@ -52,3 +52,5 @@ con.execute("""
     FROM raw_matches
     WHERE NULLIF(TRIM(match_id), '') IS NOT NULL
     """)
+
+con.close()
