@@ -1,0 +1,20 @@
+match_id,date,opponent,home_away,result,goals_for,goals_against,opponent_strength
+M1,9/1/2026,Calvin,Home,L,2,4,strong
+M2,9/4/2026,Greenville,Away,W,1,0,weak
+M3,9/6/2026,Milikin,Home,W,7,3,weak
+M4,9/11/2026,Centre,Away,T,2,2,mid
+M5,9/13/2026,Spalding,Away,W,5,1,weak
+M6,9/16/2026,IIT,Away,W,3,2,mid
+M7,9/19/2026,Edgewood,Away,L,1,2,strong
+M8,9/23/2026,CUW,Away,W,2,0,weak
+M9,9/26/2026,MSOE,Home,W,1,0,strong
+M10,9/30/2026,CUC,Home,W,6,0,weak
+M11,10/3/2026,Lakeland,Away,L,1,2,mid
+M12,10/7/2026,Dominican,Away,W,2,1,mid
+M13,10/10/2026,Marian,Home,W,2,0,weak
+M14,10/14/2026,WLC,Away,W,3,2,mid
+M15,10/21/2026,Rockford,Home,W,3,0,weak
+M16,10/24/2026,St. Norbert,Home,W,2,1,mid
+M17,10/28/2026,Benedictine,Home,L,1,2,mid
+M18,11/1/2026,St. Norbert,Home,W,4,0,mid
+M19,11/4/2026,MSOE,Home,L,1,2,strong
