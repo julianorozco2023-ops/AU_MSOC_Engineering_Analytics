@@ -1,4 +1,4 @@
-#Checks that each column and that related columns agree with each other
+#Checks that each column has valid values and that related columns agree with each other
 #Checks if every match that is tagged is in matches.csv
 #Checks if the data tagged is correlated properly with the actual final score
 
