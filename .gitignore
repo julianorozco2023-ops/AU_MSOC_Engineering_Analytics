@@ -5,3 +5,4 @@ soccer.duckdb
 soccer.duckdb.wal
 scratchpad.py
 .DS_Store
+data/raw/events
