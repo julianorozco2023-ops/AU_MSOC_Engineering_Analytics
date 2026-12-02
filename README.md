@@ -90,6 +90,7 @@ python run_pipeline.py
 | `caused_by_event_id` | The event that directly led to this one, if any                                        |M1-46|
 | `in_box`             | Shots only: yes or no                                                                  |yes|
 
+  - See [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for all allowed values and tagging rules.
   - One row is one action, tagged by hand using game film
   - Blank means it doesn't apply. A tackle doesn't need a to_zone
   - Zones are always in my team's perspective. def is always AU's defensive third.
